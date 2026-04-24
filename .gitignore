@@ -1,0 +1,35 @@
+# Laravel
+/vendor/
+/node_modules/
+/public/hot/
+/public/storage/
+/public/build/
+/storage/*.key
+/storage/logs/*.log
+/storage/framework/cache/*
+/storage/framework/sessions/*
+/storage/framework/views/*
+.env
+.env.*.local
+.phpunit.result.cache
+Homestead.json
+Homestead.yaml
+auth.json
+npm-debug.log
+yarn-error.log
+/.idea
+/.vscode
+.DS_Store
+*.swp
+*.swo
+
+# Docker
+docker-compose.override.yml
+
+# Frontend
+frontend/admin-dashboard/node_modules/
+frontend/admin-dashboard/dist/
+frontend/admin-dashboard/.env
+frontend/admin-dashboard/.env.local
+frontend/admin-dashboard/.DS_Store
+frontend/admin-dashboard/coverage/

@@ -1,0 +1,70 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    container_name: losode_app
+    working_dir: /var/www/html
+    volumes:
+      - ./:/var/www/html
+    ports:
+      - "8000:8000"
+    environment:
+      APP_ENV: local
+    depends_on:
+      - mysql
+      - redis
+      - mailpit
+
+  queue:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    container_name: losode_queue
+    working_dir: /var/www/html
+    command: php artisan queue:work --tries=3 --sleep=1
+    volumes:
+      - ./:/var/www/html
+    depends_on:
+      - mysql
+      - redis
+      - mailpit
+
+  frontend:
+    image: node:20-alpine
+    container_name: losode_admin_frontend
+    working_dir: /app
+    volumes:
+      - ./frontend/admin-dashboard:/app
+    command: sh -lc "npm install && npm run dev -- --host 0.0.0.0 --port 5173"
+    ports:
+      - "5173:5173"
+    depends_on:
+      - app
+
+  mysql:
+    image: mysql:8.0
+    container_name: losode_mysql
+    environment:
+      MYSQL_DATABASE: losode_inventory
+      MYSQL_ROOT_PASSWORD: secret
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+  redis:
+    image: redis:7-alpine
+    container_name: losode_redis
+    ports:
+      - "6379:6379"
+
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: losode_mailpit
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+
+volumes:
+  mysql_data:
